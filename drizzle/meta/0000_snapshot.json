@@ -41,9 +41,7 @@
         "posts_title_unique": {
           "name": "posts_title_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "title"
-          ]
+          "columns": ["title"]
         }
       },
       "policies": {},

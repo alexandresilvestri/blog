@@ -4,9 +4,4 @@ import { openapi } from '@elysia/openapi'
 import { routes } from './server/routes'
 import index from './client/index.html'
 
-new Elysia()
-  .use(openapi())
-  .use(routes)
-  .get('/', index)
-  .listen(3000)
-
+new Elysia().use(openapi()).use(routes).get('/', index).listen(3000)

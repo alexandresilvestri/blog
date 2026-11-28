@@ -16,6 +16,3 @@ export namespace Post {
   export type Entity = Static<typeof Post.Entity>
   export type Create = Static<typeof Post.Create>
 }
-
-
-

@@ -1,13 +1,6 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@ui'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@ui'
 import { APITester } from './components/APITester'
 import './index.css'
-
 
 export function App() {
   return (

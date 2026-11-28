@@ -4,15 +4,15 @@ import { Post } from '@schemas'
 
 const controller = new PostController()
 
-export const postRoutes = new Elysia({ prefix: '/posts'})
+export const postRoutes = new Elysia({ prefix: '/posts' })
 
-  .get('/:id', ({ params: { id } } ) => controller.getById(id), {
+  .get('/:id', ({ params: { id } }) => controller.getById(id), {
     params: t.Object({
       id: t.String()
-    }),  
+    }),
     response: Post.Entity,
     detail: {
-      summary: "Get post by ID",
+      summary: 'Get post by ID',
       tags: ['Posts']
     }
   })
@@ -20,8 +20,8 @@ export const postRoutes = new Elysia({ prefix: '/posts'})
   .get('/', () => controller.getAll(), {
     response: t.Array(Post.Entity),
     detail: {
-      summary: "Get all posts",
-      tags: ["Posts"]
+      summary: 'Get all posts',
+      tags: ['Posts']
     }
   })
 
@@ -29,8 +29,7 @@ export const postRoutes = new Elysia({ prefix: '/posts'})
     body: Post.Create,
     response: Post.Entity,
     detail: {
-      summary: "Create post",
-      tags: ["Posts"]
+      summary: 'Create post',
+      tags: ['Posts']
     }
   })
- 

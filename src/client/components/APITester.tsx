@@ -1,4 +1,4 @@
-import { 
+import {
   Button,
   Input,
   Label,
@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Textarea, 
+  Textarea
 } from '@ui'
 import { useRef, type FormEvent } from 'react'
 
