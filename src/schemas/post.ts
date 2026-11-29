@@ -9,10 +9,12 @@ const post = t.Object({
 
 export const Post = {
   Entity: post,
-  Create: t.Omit(post, ['id', 'createdAt'])
+  Create: t.Omit(post, ['id', 'createdAt']),
+  Update: t.Partial(t.Omit(post, ['id', 'createdAt']))
 }
 
 export namespace Post {
   export type Entity = Static<typeof Post.Entity>
   export type Create = Static<typeof Post.Create>
+  export type Update = Static<typeof Post.Update>
 }

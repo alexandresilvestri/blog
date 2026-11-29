@@ -33,3 +33,15 @@ export const postRoutes = new Elysia({ prefix: '/posts' })
       tags: ['Posts']
     }
   })
+
+  .put('/:id', ({ params: { id }, body }) => controller.update(id, body), {
+    params: t.Object({
+      id: t.String()
+    }),
+    body: Post.Update,
+    response: Post.Entity,
+    detail: {
+      summary: 'Update post', 
+      tags: ['Posts']
+    }
+  })

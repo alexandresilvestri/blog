@@ -2,6 +2,7 @@ import type { Post } from '@schemas'
 import { posts } from '@schemadb'
 import { db } from '@db'
 import { AppError, ErrorCode } from '../errors'
+import { eq } from 'drizzle-orm'
 
 export class PostModel {
   async getById(id: string): Promise<Post.Entity> {
@@ -29,5 +30,17 @@ export class PostModel {
     if (!created) throw new Error('Failed to create post')
 
     return created
+  }
+
+  async update(id: string, post: Post.Update): Promise<Post.Entity> {
+    const [updated] = await db
+      .update(posts)
+      .set(post)
+      .where(eq(posts.id, id))
+      .returning()
+
+    if (!updated) throw new AppError(ErrorCode.NOT_FOUND, 'Post not found')
+
+    return updated
   }
 }

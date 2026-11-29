@@ -15,4 +15,8 @@ export class PostController {
   async create(newPost: Post.Create): Promise<Post.Entity> {
     return await post.create(newPost)
   }
+
+  async update(id: string, changes: Post.Update): Promise<Post.Entity> {
+    return await post.update(id, changes)
+  }
 }
