@@ -38,9 +38,15 @@ export class PostModel {
       .set(post)
       .where(eq(posts.id, id))
       .returning()
-
     if (!updated) throw new AppError(ErrorCode.NOT_FOUND, 'Post not found')
 
     return updated
+  }
+
+  async delete(id: string): Promise<void> {
+    const deleted = await db.delete(posts).where(eq(posts.id, id)).returning() 
+    if (deleted.length === 0) {
+      throw new AppError(ErrorCode.NOT_FOUND, 'Post not found')
+    }
   }
 }

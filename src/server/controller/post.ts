@@ -19,4 +19,8 @@ export class PostController {
   async update(id: string, changes: Post.Update): Promise<Post.Entity> {
     return await post.update(id, changes)
   }
+
+  async delete(id: string): Promise<void> {
+    return await post.delete(id)
+  }
 }

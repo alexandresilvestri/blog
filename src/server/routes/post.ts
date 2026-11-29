@@ -10,28 +10,15 @@ export const postRoutes = new Elysia({ prefix: '/posts' })
     params: t.Object({
       id: t.String()
     }),
-    response: Post.Entity,
-    detail: {
-      summary: 'Get post by ID',
-      tags: ['Posts']
-    }
   })
 
   .get('/', () => controller.getAll(), {
     response: t.Array(Post.Entity),
-    detail: {
-      summary: 'Get all posts',
-      tags: ['Posts']
-    }
   })
 
   .post('/', ({ body }) => controller.create(body), {
     body: Post.Create,
     response: Post.Entity,
-    detail: {
-      summary: 'Create post',
-      tags: ['Posts']
-    }
   })
 
   .put('/:id', ({ params: { id }, body }) => controller.update(id, body), {
@@ -42,6 +29,15 @@ export const postRoutes = new Elysia({ prefix: '/posts' })
     response: Post.Entity,
     detail: {
       summary: 'Update post', 
-      tags: ['Posts']
     }
   })
+
+  .delete('/:id', ({ params: { id }, set }) => {
+      set.status = 204,
+      controller.delete(id)
+    }, {
+      params: t.Object({
+      id: t.String()
+    })
+  })
+

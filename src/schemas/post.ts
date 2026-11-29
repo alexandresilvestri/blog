@@ -10,7 +10,7 @@ const post = t.Object({
 export const Post = {
   Entity: post,
   Create: t.Omit(post, ['id', 'createdAt']),
-  Update: t.Partial(t.Omit(post, ['id', 'createdAt']))
+  Update: t.Partial(t.Omit(post, ['id', 'createdAt'])),
 }
 
 export namespace Post {
