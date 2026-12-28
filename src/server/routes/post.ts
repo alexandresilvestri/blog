@@ -27,9 +27,6 @@ export const postRoutes = new Elysia({ prefix: '/posts' })
     }),
     body: Post.Update,
     response: Post.Entity,
-    detail: {
-      summary: 'Update post', 
-    }
   })
 
   .delete('/:id', ({ params: { id }, set }) => {
